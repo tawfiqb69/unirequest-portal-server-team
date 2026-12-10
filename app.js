@@ -5,6 +5,8 @@ import usersRoutes from "./routes/users.js";
 import uploadPhotoRoutes from "./routes/uploadPhoto.js";
 import uploadsRoutes from "./routes/uploads.js";
 import requestsRoutes from "./routes/requests.js";
+import reviewerRoutes from "./routes/reviewer.js";
+import { verifyReviewer } from "./middleware/verifyRole.js";
 
 const app = express();
 
@@ -23,6 +25,9 @@ app.use("/api/users", usersRoutes);
 app.use("/api/upload-photo", uploadPhotoRoutes);
 app.use("/api/uploads", uploadsRoutes);
 app.use("/api/requests", requestsRoutes);
+
+// Reviewer routes: token first, then the reviewer role check.
+app.use("/api/reviewer", verifyToken, verifyReviewer, reviewerRoutes);
 
 // Any route that does not exist
 app.use((req, res) => {
