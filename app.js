@@ -3,6 +3,7 @@ import cors from "cors";
 import { env } from "./config/env.js";
 import usersRoutes from "./routes/users.js";
 import uploadPhotoRoutes from "./routes/uploadPhoto.js";
+import uploadsRoutes from "./routes/uploads.js";
 
 const app = express();
 
@@ -19,6 +20,7 @@ app.get("/health", (req, res) => {
 
 app.use("/api/users", usersRoutes);
 app.use("/api/upload-photo", uploadPhotoRoutes);
+app.use("/api/uploads", uploadsRoutes);
 
 // Any route that does not exist
 app.use((req, res) => {
