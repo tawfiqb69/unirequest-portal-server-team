@@ -7,6 +7,7 @@ import uploadsRoutes from "./routes/uploads.js";
 import requestsRoutes from "./routes/requests.js";
 import reviewerRoutes from "./routes/reviewer.js";
 import { verifyReviewer } from "./middleware/verifyRole.js";
+import adminUsersRoutes from "./routes/adminUsers.js"
 
 const app = express();
 
@@ -21,10 +22,13 @@ app.get("/health", (req, res) => {
   res.json({ success: true, message: "Server is running", data: null });
 });
 
+
 app.use("/api/users", usersRoutes);
 app.use("/api/upload-photo", uploadPhotoRoutes);
 app.use("/api/uploads", uploadsRoutes);
 app.use("/api/requests", requestsRoutes);
+
+app.use("/api/admin/users", adminUsersRoutes)
 
 // Reviewer routes: token first, then the reviewer role check.
 app.use("/api/reviewer", verifyToken, verifyReviewer, reviewerRoutes);
