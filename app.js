@@ -9,6 +9,8 @@ import reviewerRoutes from "./routes/reviewer.js";
 import { verifyAdmin, verifyReviewer } from "./middleware/verifyRole.js";
 import adminUsersRoutes from "./routes/adminUsers.js"
 import adminRequestsRoutes from "./routes/adminRequests.js";
+import adminStatsRoutes from "./routes/adminStats.js";
+
 
 
 const app = express();
@@ -35,6 +37,7 @@ app.use("/api/requests", requestsRoutes);
 app.use("/api/admin", verifyToken, verifyAdmin);
 app.use("/api/admin/users", adminUsersRoutes)
 app.use("/api/admin/requests", adminRequestsRoutes);
+app.use("/api/admin/stats", adminStatsRoutes);
 
 
 // Reviewer routes: token first, then the reviewer role check.
